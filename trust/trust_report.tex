@@ -1,0 +1,184 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{enumitem} % for better list customization
+\usepackage{longtable}
+\geometry{a4paper, margin=1in}
+
+% Title Page
+\title{Foundation Models for Universal Image Segmentation}
+\author{Rayan El Idrissi Dafali}
+\date{April 2025}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\maketitle
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+We investigate the transferability of visual features from large-scale foundation models — SAM (Meta AI), CLIP (OpenAI), and MAE (Meta) — in the context of universal segmentation tasks across natural, medical, and industrial domains. Our work provides a controlled comparison of frozen backbone encoders using a lightweight segmentation head trained on minimal supervision. Through extensive experiments on out-of-distribution datasets and analysis of feature space topology, we highlight the conditions under which representations generalize, and uncover surprising domain-specific failure cases. Our findings provide insights into how different pretraining paradigms affect cross-domain segmentation performance, and propose directions for robust transfer in real-world applications.
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+% Add acknowledgements content here
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+The emergence of foundation models has revolutionized the landscape of computer vision, offering reusable, scalable, and high-performance encoders trained on massive datasets. While these models (e.g., CLIP, SAM, MAE) have shown impressive zero-shot capabilities in tasks such as classification and detection, their efficacy in cross-domain dense prediction, particularly segmentation, remains underexplored.
+
+We address a fundamental question:
+
+To what extent are foundation model features transferable for segmentation in unseen domains with minimal adaptation?
+
+This study is motivated by the need for universal perception in open-world settings where data annotation is costly or impractical.
+
+\chapter{Background \& Literature Review}
+
+\section{Frameworks de Deep Learning}
+
+\section{Détection / Segmentation}
+
+\section{Suivi d'objets / Pose Humaine}
+
+\section{Segmentation d'image}
+
+\section{Vision 3D / SLAM}
+
+\section{Annotation}
+
+\section{Metrics of Interest}
+
+\section{ISO 9241-11:2018 for Usability \& User Experience}
+
+\chapter{Methodology}
+\section{Encoders Used}
+We evaluate three state-of-the-art foundation models with different pretraining paradigms:
+
+\begin{itemize}
+    \item \textbf{CLIP-ViT-B/16:} Vision-language pretrained.
+    
+    \item \textbf{SAM-ViT-H:} Promptable segmentation with attention-based encoder.
+    
+    \item \textbf{MAE-ViT-L:} Self-supervised vision encoder (reconstruction loss).
+\end{itemize}
+
+All encoders are frozen during evaluation.
+
+\section{Segmentation Head}
+\begin{itemize}
+    \item \textbf{Architecture:} 2-layer MLP (or UNet-lite for spatial refinement).
+    
+    \item \textbf{Training:} 5-shot, 10-shot, and full data regimes.
+    
+    \item \textbf{Loss:} Cross-entropy / Dice loss depending on dataset.
+\end{itemize}
+
+\section{Datasets}
+\begin{itemize}
+    \item \textbf{Natural:} Pascal VOC 2012 (20 classes).
+    
+    \item \textbf{Medical:} ISIC 2018 skin lesion segmentation.
+    
+    \item \textbf{Industrial:} DAGM 2007 defect detection, VisDrone instance segmentation.
+\end{itemize}
+
+\section{Evaluation Metrics}
+\begin{itemize}
+    \item \textbf{Quantitative:} mIoU, Dice, Average Precision.
+    
+    \item \textbf{Feature-based:} intra/inter-class cosine similarity, feature entropy.
+    
+    \item \textbf{Topology:} UMAP, silhouette coefficient, cluster compactness.
+\end{itemize}
+
+\chapter{Experiments}
+\section{Linear Probing Results}
+\begin{itemize}
+    \item CLIP features are more aligned semantically but underperform structurally in medical datasets.
+    
+    \item SAM achieves better boundary precision but lacks robustness under domain shift.
+    
+    \item MAE generalizes better structurally but lacks class discrimination.
+\end{itemize}
+
+\section{Feature Space Visualization}
+\begin{itemize}
+    \item CLIP clusters are tight per concept but mixed spatially.
+    
+    \item SAM shows strong spatially-localized embeddings.
+    
+    \item MAE embeddings show meaningful patterns even without supervision.
+\end{itemize}
+
+\section{Failure Cases}
+\begin{itemize}
+    \item Domain shift in color/texture hurts CLIP the most.
+    
+    \item SAM's prompt dependence fails in object clutter.
+    
+    \item MAE is sensitive to fine-grain object boundaries.
+\end{itemize}
+
+\chapter{Related Work}
+\begin{itemize}
+    \item Transfer learning in vision (Kornblith et al., 2019; Zhai et al., 2022).
+    
+    \item Promptable segmentation (Kirillov et al., 2023; DecoupledSeg).
+    
+    \item Self-supervised pretraining for dense tasks (He et al., 2022).
+    
+    \item Zero-shot segmentation with vision-language (Zhou et al., 2022; LSeg).
+\end{itemize}
+
+\chapter{Discussion}
+We argue that pretraining paradigm matters: semantic vs. structural generalization is shaped by the objective function. CLIP excels in semantically-rich domains, SAM in spatial coherence, MAE in structural similarity. There is no universally best encoder — optimal choice depends on downstream task and domain proximity.
+
+Future work could involve:
+\begin{itemize}
+    \item Adapter-based fine-tuning.
+    
+    \item Multi-modal fusion (SAM+CLIP).
+    
+    \item Semi-supervised universal segmentation pipelines.
+\end{itemize}
+
+\chapter{Conclusion}
+This work is a step toward understanding the strengths and weaknesses of foundation models in out-of-distribution segmentation. By offering a reproducible benchmark and insights into feature generalization, we lay the groundwork for more robust visual perception systems.
+
+\chapter{Supplementary Materials}
+\begin{itemize}
+    \item Colab notebook: 🔗 [link to demo]
+    
+    \item Dataset scripts \& loaders
+    
+    \item Visualization plots
+    
+    \item Reproducible config files
+    
+    \item Code available on GitHub: 🔗 [repo]
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references} % Add your references in a file named references.bib
+
+\appendix
+\chapter{Appendix A}
+
+\chapter{Appendix B}
+
+\chapter{Appendix C}
+
+\end{document}

@@ -1,0 +1,391 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{enumitem} % for better list customization
+\usepackage{longtable}
+\geometry{a4paper, margin=1in}
+
+% Title Page
+\title{AugMentor: A Design Space for Enhancing Craftsmanship Teaching and Learning}
+\author{Rayan El Idrissi Dafali}
+\date{April 2025}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\maketitle
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+% Add abstract content here
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+% Add acknowledgements content here
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+Blabla to come to the following conclusion:
+\begin{itemize}
+    \item Need to preannotate.
+    \item Need to facilitate teaching (thus annotation) process.
+    \item Need to lose less time on annotation.
+    \item Need for many skilled craftsmen and no solution for the moment.
+\end{itemize}
+
+
+
+% CH1 Background & Literature Review -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Background & Literature Review}
+
+\section{State of the Art}
+
+\subsection{Deep Learning Frameworks}
+In the deep learning ecosystem, several major frameworks present distinct challenges. PyTorch, while powerful and flexible, shows limitations in production optimization and official mobile support, often requiring more manual coding compared to alternatives like Keras. The TensorFlow/Keras ecosystem, despite its popularity, struggles with a verbose API and unclear error messages, while version management can become complex. Additionally, it can be oversized for smaller projects. OpenCV, though widely used for computer vision tasks, shows limitations in advanced deep learning capabilities and GPU support, with aging documentation that can make learning advanced features challenging.
+
+\subsection{Detection & Segmentation}
+Object detection and segmentation frameworks each present unique challenges. The YOLO family (YOLOv5/YOLOv8), despite their efficiency, face criticism regarding their licensing model and offer limited customization beyond standard tasks. Detectron2, while comprehensive, demands significant computational resources during model initialization and requires intricate configuration for custom datasets. MMDetection's complex configuration system, combining JSON and Python, necessitates specific OpenMMLab expertise, further complicated by limited documentation.
+
+\subsection{Object Tracking & Human Pose}
+Tracking and pose estimation systems face distinct operational challenges. DeepSORT and ByteTrack heavily depend on detection quality and require complex optimization for real-time performance, with re-identification remaining a significant challenge. OpenPose, while powerful, demands substantial computational resources and faces infrequent updates, complicated by complex installation requirements. MediaPipe, though user-friendly, offers limited customization options and focuses primarily on inference, with restricted support for non-standard architectures.
+
+\subsection{Image Segmentation}
+Modern segmentation models present varying challenges. Segment Anything (SAM) demands significant GPU resources and struggles with video optimization, while its generalist approach can make domain adaptation difficult. The U²-Net and UNet++ architectures, though effective for specific tasks, show poor out-of-domain robustness and require extensive fine-tuning with well-annotated datasets, particularly struggling with complex object structures.
+
+\subsection{3D Vision & SLAM}
+3D vision and SLAM systems face significant technical hurdles. COLMAP, while accurate, cannot operate in real-time and requires careful parameter tuning. Open3D's limited deep learning functionality and complex interface demand extensive 3D geometry expertise, while integration with deep learning pipelines remains challenging. ORB-SLAM3 shows sensitivity to rapid movements and requires precise calibration, with deployment presenting additional challenges.
+
+\subsection{Annotation}
+Annotation tools present distinct operational challenges. Label Studio, while versatile, shows performance issues with large datasets and limited support for large-scale collaborative annotation. CVAT faces stability issues and complex installation requirements, with an unintuitive interface that complicates multi-user setups.
+
+\section{Metrics of Interest}
+\begin{itemize}
+    \item Intersection over Union (IoU): mesure la superposition entre la prédiction et la vérité terrain.
+    \item Dice Coefficient (F1 Score): mesure la similarité entre la prédiction et la vérité terrain, souvent utilisée pour les données déséquilibrées.
+    \item Precision: mesure la proportion des vrais positifs parmi les éléments prédits comme positifs.
+    \item Recall (Sensitivity): mesure la proportion des vrais positifs parmi les éléments réellement positifs.
+    \item Accuracy: mesure la proportion des prédictions correctes parmi toutes les prédictions.
+    \item Mean Average Precision (mAP): mesure la précision moyenne à différents niveaux de rappel.
+    \item Boundary F1 Score (BF Score): mesure la qualité des contours des objets segmentés.
+    \item Hausdorff Distance: mesure la distance maximale entre les contours des objets prédits et les contours des objets réels.
+    \item Volumetric Similarity (VS): mesure la similarité volumétrique entre les objets segmentés et les objets réels.
+    \item Global Consistency Error (GCE): mesure la cohérence globale des segments par rapport à la vérité terrain.
+    \item Variation of Information (VoI): mesure la quantité d'information perdue ou gagnée entre les segments prédits et la vérité terrain.
+    \item Temporal Consistency: mesure la cohérence des segments au fil du temps dans une séquence vidéo.
+    \item Frame-wise IoU: mesure l'IoU pour chaque frame individuellement.
+    \item Video-level IoU: mesure l'IoU sur l'ensemble de la vidéo.
+    \item Execution Time: mesure le temps nécessaire pour segmenter une vidéo.
+    \item Memory Usage: mesure la quantité de mémoire utilisée par l'outil de segmentation.
+    \item Robustness to Noise: mesure la performance de l'outil en présence de bruit dans les données vidéo.
+    \item Adaptability to Different Scenarios: mesure la capacité de l'outil à s'adapter à différents types de vidéos.
+    \item User Satisfaction: mesure la satisfaction des utilisateurs.
+    \item Annotation Time: mesure le temps nécessaire pour annoter une vidéo.
+    \item Annotation Quality: mesure la qualité des annotations produites par l'outil.
+\end{itemize}
+
+\section{ISO 9241-11:2018 for Usability \& User Experience}
+A few metrics from ISO 9241:
+\begin{itemize}
+    \item Usability objective: suitability for the task, learnability, error tolerance.
+    \item Effectiveness measures: percentage of goals achieved, number of power features used, etc.
+    \item Efficiency measures: time to complete a task, relative efficiency, time to learn, etc.
+    \item Satisfaction measures: rating scales for satisfaction, ease of learning, error handling.
+\end{itemize}
+
+
+
+% CH2 Design Space Analysis  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Design Space Analysis}
+\section{Design Space Definition}
+Design space analysis is a methodused to define a working frame to keep designer decisions, reasoning unlike a single artifact (as a final delivery product in software engineering) that hides all intentions and thinking behind the work. The set of hidden characteristics and choices of design process is called \textit{design rationale}. The design space is a collection of all possible designs that can be created from a set of components and their relationships. It is a conceptual framework that allows designers to explore and evaluate different design options. The design space can be represented as a graph, where nodes represent design components and edges represent the relationships between them.
+A major advantage is the flexibility of the proposed work, the ideas are revalorized and many declinations cancome from a single design space.
+
+To synthesize, three main goals are defined:
+- to develop a design space as the output of the design process
+- develop ways to re-use components of the design space to support further design
+- the ultimate goal is to enhance teaching and learning processes in craftsmanship by providing a design space that can be used to support the design process and to facilitate the learning process.
+%[1] \cite{ref1}
+
+QOC Design Framework: Questions, Options & Criteria
+\begin{itemize}
+    \item Questions: What are the main questions that need to be answered in the design process? What are the key design issues?
+    \item Options: What are the different options available to answer these questions?
+    \item Criteria: What are the criteria that will be used to evaluate the different options?
+\end{itemize}
+
+\section{Design Space Requirements}
+The design space is constrained by adhering to the following key principles and addressing critical questions. By iterating through top-down and bottom-up approaches, explicit requirements are derived to ensure a comprehensive and adaptable design space.
+
+\subsection*{Key Principles}
+\begin{itemize}
+    \item \textbf{User-Centric Design:} Ensure the design space aligns with the needs and expectations of end-users, particularly craftsmen and educators.
+    \item \textbf{Flexibility and Modularity:} Maintain a modular structure to allow for easy adaptation and extension of the design space for various use cases.
+    \item \textbf{Scalability:} Design the space to accommodate growth, such as additional tools, features, or user groups.
+    \item \textbf{Interoperability:} Use open standards and APIs to enable seamless integration with other systems and tools.
+    \item \textbf{Simplicity and Usability:} Prioritize ease of use to ensure the design space is accessible to users with varying levels of expertise.
+    \item \textbf{Efficiency:} Optimize processes to minimize time and resource consumption, particularly for annotation and teaching tasks.
+    \item \textbf{Feedback-Driven Iteration:} Continuously refine the design space based on user feedback and emerging requirements.
+    \item \textbf{Traceability:} Ensure that all design decisions and their rationale are documented for future reference and reuse.
+    \item \textbf{Inclusivity:} Design the space to accommodate diverse user groups, including those with varying levels of technical expertise and physical abilities.
+    \item \textbf{Sustainability:} Incorporate environmentally and economically sustainable practices in the design and implementation of the space.
+\end{itemize}
+
+\subsection*{Key Questions}
+\begin{itemize}
+    \item What are the primary goals and objectives of the design space?
+    \item Who are the target users, and what are their specific needs and challenges?
+    \item What are the essential components and features required to achieve the design space's objectives?
+    \item How can the design space balance generalization with the ability to address specific use cases?
+    \item What constraints (e.g., technical, financial, or temporal) must be considered during the design process?
+    \item How can the design space ensure compatibility with existing tools and workflows?
+    \item What metrics will be used to evaluate the success and usability of the design space?
+    \item How can the design space support iterative refinement and continuous improvement?
+    \item What mechanisms can be implemented to ensure user feedback is effectively incorporated into the design process?
+    \item How can the design space facilitate collaboration among users with different roles and expertise?
+\end{itemize}
+
+\subsection*{Explicit Requirements Derived from Iterative Refinement}
+\begin{enumerate}
+    \item \textbf{Top-Down Requirements:}
+    \begin{itemize}
+        \item Define a clear hierarchy of goals, starting from high-level objectives (e.g., enhancing teaching and learning) down to specific features (e.g., annotation tools, AR integration). % Constraint on the design space
+        \item Establish a roadmap for feature development, prioritizing critical functionalities such as real-time annotation and AI-powered assistance. % Not a constraint, can be deleted
+        \item Ensure alignment with industry standards (e.g., ISO 9241-11:2018) to enhance usability and user experience. % Constraint on the design space
+        \item Provide comprehensive documentation and training materials to support user onboarding and adoption. % Not a constraint, can be deleted
+    \end{itemize}
+    \item \textbf{Bottom-Up Requirements:}
+    \begin{itemize}
+        \item Gather detailed user feedback through surveys, interviews, and usability testing to identify pain points and desired features. % Not a constraint, can be deleted
+        \item Analyze existing tools and workflows to identify gaps and opportunities for improvement. % Not a constraint, can be deleted
+        \item Prototype and test modular components (e.g., annotation templates, collaboration features) to validate their effectiveness and adaptability. % Not a constraint, can be deleted
+        \item Incorporate user-configurable settings to allow customization of the design space for specific tasks and preferences. % Constraint on the design space
+    \end{itemize}
+    \item \textbf{Integration Requirements:}
+    \begin{itemize}
+        \item Develop APIs and data exchange formats to enable seamless integration with third-party tools and systems. % Constraint on the design space
+        \item Ensure compatibility with popular file formats (e.g., COCO, Pascal VOC) for importing and exporting annotations. % Constraint on the design space
+        \item Provide support for cloud-based and on-premise deployment options to accommodate different user environments. % Not a constraint, can be deleted
+    \end{itemize}
+    \item \textbf{Performance Requirements:}
+    \begin{itemize}
+        \item Optimize system performance to handle large datasets and real-time processing tasks efficiently. % Not a constraint, can be deleted
+        \item Implement robust error handling and recovery mechanisms to ensure reliability and minimize downtime. % Not a constraint, can be deleted
+        \item Monitor and report key performance metrics (e.g., annotation time, system responsiveness) to identify areas for improvement. % Not a constraint, can be deleted
+    \end{itemize}
+    \item \textbf{Collaboration Requirements:}
+    \begin{itemize}
+        \item Enable real-time collaborative editing with version control and role-based access management. % Constraint on the design space
+        \item Provide communication tools (e.g., discussion threads, annotations) to facilitate teamwork and knowledge sharing. % Constraint on the design space
+        \item Support multi-language interfaces to accommodate users from different regions and backgrounds. % Constraint on the design space
+    \end{itemize}
+\end{enumerate}
+
+By keeping these principles and questions in mind, the design space can be effectively constrained to meet its intended purpose while remaining adaptable and user-friendly.
+
+\section{Five declinations of the Design Space}
+Here are five design space suggestions that align with the defined requirements:
+
+\subsection{Interactive Annotation Tool}
+Develop an interactive tool that allows craftsmen to annotate videos in real-time. The tool should include features like automatic hand and object detection, frame-by-frame navigation, and annotation templates to reduce time spent on repetitive tasks.
+
+\subsection{Augmented Reality (AR) Training System}
+Create an AR-based system that overlays step-by-step instructions and annotations onto real-world objects. This system can facilitate teaching by providing visual guidance and reducing the need for skilled craftsmen to be physically present.
+
+\subsection{Collaborative Design Platform}
+Design a collaborative platform where multiple users can contribute to the design space. This platform should support version control, shared annotations, and discussion threads to enhance teamwork and knowledge sharing.
+
+\subsection{AI-Powered Pre-Annotation System}
+Implement an AI system that pre-annotates videos using machine learning models for hand and object detection. The system should allow users to review and refine the annotations, significantly reducing the time required for manual annotation.
+
+\subsection{Modular Design Space Framework}
+Develop a modular framework that allows users to reuse components of the design space. For example, predefined templates for specific tasks or tools can be adapted and extended for new projects, promoting flexibility and efficiency.
+ 
+\section{Key features}
+
+\section{Design Space vs. Implementation Generalization}
+
+An implementation can indeed be a limitation of the design space if it overly constrains the flexibility and generalization required for diverse use cases. To ensure that the final output remains a design space that enhances teaching and learning of craftsmanship, the following strategies can be adopted:
+
+\begin{itemize}
+    \item \textbf{Modular Architecture:} Design the system with modular components that can be independently developed, replaced, or extended. This allows users to adapt the system to their specific needs without altering the entire framework.
+    \item \textbf{Parameterization:} Provide configurable parameters for key features, enabling users to customize the behavior of the system for different scenarios.
+    \item \textbf{Open Standards and APIs:} Use open data formats and provide APIs to facilitate integration with other tools and systems, ensuring interoperability and extensibility.
+    \item \textbf{User-Centric Design:} Involve end-users in the design process to identify diverse requirements and ensure the system accommodates a wide range of use cases.
+    \item \textbf{Documentation and Templates:} Offer comprehensive documentation and reusable templates to guide users in creating their own implementations within the design space.
+    \item \textbf{Separation of Concerns:} Clearly separate the core design space framework from specific implementations, ensuring that the framework remains a general-purpose tool.
+    \item \textbf{Iterative Refinement:} Continuously gather feedback from users and refine the design space to address emerging needs and challenges.
+\end{itemize}
+
+By adhering to these principles, the design space can remain a flexible and generalizable framework that supports various teaching and learning processes in craftsmanship while allowing for specific implementations as needed.
+
+\subsection{Core Features}
+\begin{itemize}
+    \item \textbf{Interactive Annotation Tool:}
+    \begin{itemize}
+        \item Real-time annotation capabilities with frame-by-frame navigation.
+        \item Pre-annotation review powered by AI, allowing users to refine predictions.
+        \item Annotation templates to speed up repetitive tasks.
+        \item Support for multiple annotation types (e.g., bounding boxes, keypoints, segmentation masks).
+    \end{itemize}
+    \item \textbf{Augmented Reality (AR) Integration:}
+    \begin{itemize}
+        \item AR-based visualization of annotations overlaid on real-world objects.
+        \item Step-by-step guidance for teaching and learning processes.
+        \item Compatibility with AR devices and WebXR for browser-based AR experiences.
+    \end{itemize}
+    \item \textbf{Collaboration Features:}
+    \begin{itemize}
+        \item Real-time collaborative editing of annotations.
+        \item Discussion threads linked to specific annotations or video segments.
+        \item Version control to track changes and revert to previous states.
+        \item User roles and permissions for managing team contributions.
+    \end{itemize}
+    \item \textbf{AI-Powered Assistance:}
+    \begin{itemize}
+        \item Automatic pre-annotation using machine learning models for object and hand detection.
+        \item Suggestions for annotation corrections based on user feedback.
+        \item Metrics dashboard to evaluate annotation quality and system performance.
+    \end{itemize}
+    \item \textbf{Customization and Flexibility:}
+    \begin{itemize}
+        \item User-configurable settings for annotation tools and interface layout.
+        \item Modular design to allow integration of new features or tools.
+        \item Support for importing/exporting annotations in standard formats (e.g., COCO, Pascal VOC).
+    \end{itemize}
+    \item \textbf{Video Management:}
+    \begin{itemize}
+        \item Upload and organize videos into projects or categories.
+        \item Video preprocessing options like frame extraction, resizing, and stabilization.
+        \item Metadata tagging for easy search and retrieval.
+    \end{itemize}
+    \item \textbf{Analytics and Reporting:}
+    \begin{itemize}
+        \item Generate reports on annotation progress and quality metrics.
+        \item Visualize annotation statistics (e.g., time spent per frame, number of annotations).
+        \item Export analytics data for external analysis.
+    \end{itemize}
+    \item \textbf{User Feedback and Training:}
+    \begin{itemize}
+        \item Collect user feedback on tool usability and annotation quality.
+        \item Provide tutorials and guides for new users.
+        \item Gamification elements to encourage user engagement (e.g., badges for completing tasks).
+    \end{itemize}
+\end{itemize}
+
+% CH3 Features Extraction -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Features Extraction}
+\section{Video Preprocessing}
+\begin{itemize}
+    \item Delete audio
+    \item Cut the video into smaller pieces (e.g. 1 minute)
+    \item Split the video into frames (e.g. 1 frame per second)
+    \item Convert the video to grayscale or black n white
+    \item Video stabilization, extraction, resizing, normalization, filtering, enhancement, denoising, compression, encoding, decoding, segmentation, tracking
+    \item De-interlacing (ffmpeg-python), scene change detection, background subtraction, optical flow, motion estimation, keypoint detection, keypoint description, keypoint matching, keypoint tracking, keypoint classification, keypoint clustering
+\end{itemize}
+
+\section{Hands Focus}
+\subsection{Hand Detection - Squeletization}
+\begin{itemize}
+    \item Only hands or also arms?
+    \item 2D or 3D keypoints?
+    \item HaMeR, OpenPose, AlphaPose, MediaPipe \& compare to YOLO, SSD, Faster R-CNN (Mask R-CNN, RetinaNet, EfficientDet)
+\end{itemize}
+
+\subsection{Hand Tracking - Movement \& Characteristics}
+\begin{itemize}
+    \item Only hands or also arms?
+    \item 2D or 3D keypoints?
+    \item HaMeR, OpenPose, AlphaPose, MediaPipe \& compare to YOLO, SSD, Faster R-CNN (Mask R-CNN, RetinaNet, EfficientDet)
+\end{itemize}
+
+\section{Object Focus}
+
+\subsection{Object Detection}
+\begin{itemize}
+    \item List all craftsmen tools and materials
+    \item Object detection (YOLO, SSD, Faster R-CNN, Mask R-CNN, RetinaNet, EfficientDet)
+\end{itemize}
+
+\subsection{Object Tracking}
+\begin{itemize}
+    \item Look for fine-tuned models for specific tools and materials
+    \item Object tracking (Kalman filter, SORT, Deep SORT, CSRT, KCF, MedianFlow, MOSSE, GOTURN, TLD, MIL)
+\end{itemize}
+
+\section{Physical Features Matching}
+Empirical study with craftsmen has showcased that the most relevant features are:
+\begin{itemize}
+    \item Hand position, angle, velocity, acceleration
+    \item Hand rotation, orientation, size, shape
+    \item Hand pressure, grip strength, dexterity, flexibility
+    \item Hand coordination, stability, endurance, precision
+    \item Hand speed, timing, rhythm, balance, control
+    \item Hand reaction time, force, power, endurance, fatigue
+    \item Hand-eye coordination, hand-foot coordination
+    \item Hand-brain coordination, hand-writing coordination
+    \item Hand-drawing coordination, hand-painting coordination
+    \item Hand-sculpting coordination, hand-crafting coordination
+    \item Hand-assembling coordination, hand-disassembling coordination
+    \item Hand-repairing coordination, hand-maintaining coordination
+    \item Hand-modifying coordination, hand-customizing coordination
+\end{itemize}
+
+% CH4 Features Analysis -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Features Analysis}
+
+
+% CH5 Video Augmentation -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Video Augmentation}
+
+
+\section{Visualization}
+
+
+\section{Annotation}
+
+% CH6 Qualitative Evaluation -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Qualitative Evaluation}
+
+
+% CH7 Crowdsourcing experiment -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Crowdsourcing experiment}
+Prolific: 70€ for 100 submissions of 15min - https://www.prolific.com/calculator
+Enables researchers to collect high-quality human-powered data at scale from a large, vetted pool of research participants
+
+\section{Collect novice craftsman videos}
+
+\section{Evaluate the system}
+
+
+% CH8 Conclusion -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\chapter{Conclusion & Future Work}
+
+
+\bibliographystyle{plain}
+\bibliography{augmentor}
+
+\appendix
+\chapter{Appendix A}
+Write your appendix here.
+
+\chapter{Appendix B}
+Write your appendix here.
+
+\chapter{Appendix C}
+Write your appendix here.
+
+\end{document}

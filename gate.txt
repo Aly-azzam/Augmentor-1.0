@@ -1,0 +1,38 @@
+to do
+- récup video AVEC squelette + 2D keypoint
+- regénérer les keypoints avec media pipe
+- vérifier qualité keypoints extraits => estimer écart entre 2 sets de keypoints
+- plot métriques d'un keypoint, puis d'un index, puis d'une main
+- métriques possibles : position (pour commencer), velocity, acceleration, jerk
+- Intégrer les modèles Detectron2 avec ONNX et TorchScript pour mobile/web
+- Développer un module "Sign Language Recognition" avec les mains + visage
+- Optimiser l’implémentation pour les devices à faible puissance (microcontrôleurs, Jetson Nano)
+- Ajouter des notebooks Colab pour les nouveaux modules DNN avec des démos cool (blur background, face anonymization, etc.)
+
+admin
+- connection mail/teams pc/ipad/tel
+X changer mdp
+- vpn
+X recup pc
+X envoyer mail info transports/resto
+X protocole déclaration TT : OHRIS
+- participation evenements: neurone & peppers (AI event), vivatech (juin), workshop transition institute (juin)
+
+long terme
+- détection d'objet, de mains, séparation d'image en background statique et partie dynamique, application de masques
+- modèles préentrainés de détection d'objet
+- UI/UX
+- IHM
+- models gest to text
+- modalités: rdv 1x/semaine
+
+check ressources:
+- https://www.dsi.minesparis.psl.eu/bienvenue-agents/
+- https://www.dsi.minesparis.psl.eu/acces-intranet-et-abonnements-numeriques-depuis-lexterieur/
+- https://www.dsi.minesparis.psl.eu/acces-aux-ressources-internes-logiciels-autres-depuis-lexterieur-agents/
+- https://www.dsi.minesparis.psl.eu/acces-abonnements-numeriques-depuis-lexterieur/
+- posepilot github
+- https://caor-mines-paristech.github.io/colibri-vr/
+- https://www.caor.minesparis.psl.eu/new-human-motion-capture-benchmark-database/
+- https://cloud.minesparis.psl.eu/index.php/apps/files/?dir=/&view=sharingin
+- GDR IHM
