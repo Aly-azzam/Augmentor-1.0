@@ -1,0 +1,10 @@
+category,frame_count,right_hand_frames,left_hand_frames,total_keypoints
+analysis,50,37,50,1827
+glass,50,37,50,1827
+marble,51,8,51,1239
+polishing_fine_tuning,50,50,50,2100
+Polishing_knife,50,50,50,2100
+procelain_pull_case,50,50,50,2100
+procelain_pull_mud,50,50,49,2079
+procelain_pull_mud_move,49,48,47,1995
+Two_Glass_heating,50,50,50,2100

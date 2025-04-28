@@ -1,0 +1,9 @@
+Category: marble
+Frames: 51
+Keypoints: 1239
+Frames with right hand: 8
+Frames with left hand: 51
+3D coordinate ranges:
+  X: (-0.09554386883974075, 0.10378627479076385)
+  Y: (-0.09768711775541306, 0.10570629686117172)
+  Z: (-0.050782013684511185, 0.09986844658851624)

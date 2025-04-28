@@ -1,0 +1,9 @@
+Category: Two_Glass_heating
+Frames: 50
+Keypoints: 2100
+Frames with right hand: 50
+Frames with left hand: 50
+3D coordinate ranges:
+  X: (-0.13084091246128082, 0.09778530895709991)
+  Y: (-0.13852974772453308, 0.006570072378963232)
+  Z: (-0.054590556770563126, 0.043673742562532425)

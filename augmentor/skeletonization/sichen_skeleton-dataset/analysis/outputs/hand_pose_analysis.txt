@@ -1,0 +1,6 @@
+
+
+Output files explanation:
+- hand_pose_initial_view.png: Initial view of the hand poses
+- frame_XXXXX_snapshot.png: Snapshot of specific frames when 'Analyze' is clicked
+- hand_sequence/: Directory containing sequences of hand poses when 'Save Seq' is clicked

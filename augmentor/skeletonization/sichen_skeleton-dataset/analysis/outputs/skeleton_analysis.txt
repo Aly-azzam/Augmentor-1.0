@@ -1,0 +1,18 @@
+Stability Metrics (Mean diff, Max diff, Std diff):
+Right Hand X: (0.0008803023925038415, 0.011407240515663511, 0.001784898058979369)
+Right Hand Y: (0.0012573392951337882, 0.005303851816625828, 0.0012403513129661218)
+Right Hand Z: (0.004018800620277448, 0.014348285073148354, 0.00366612667747837)
+Left Hand X: (0.00399325549307454, 0.011061578545541993, 0.0026646550157567385)
+Left Hand Y: (0.004217308521020951, 0.016242134983518293, 0.004077082766290691)
+Left Hand Z: (0.0055679426093172175, 0.02072446926363876, 0.004531179488165408)
+
+No significant tracking issues detected.
+
+Analysis complete. Output files saved to the 'outputs' directory.
+Files generated:
+- skeleton_projections.png: Visualizations of hand position projections on each axis
+- keypoint_trajectories.png: Z-axis trajectories for key finger points
+- right_hand_x_projection.csv: CSV data of right hand X-axis positions
+- right_hand_z_projection.csv: CSV data of right hand Z-axis positions
+
+Look for sudden spikes or discontinuities in the plots - these indicate frames where tracking was likely lost.

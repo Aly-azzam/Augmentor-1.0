@@ -1,0 +1,9 @@
+Category: procelain_pull_case
+Frames: 50
+Keypoints: 2100
+Frames with right hand: 50
+Frames with left hand: 50
+3D coordinate ranges:
+  X: (-0.09783405065536499, 0.13738447427749634)
+  Y: (-0.1416909098625183, 0.052384935319423676)
+  Z: (-0.05938534811139107, 0.11154213547706604)

@@ -1,0 +1,29 @@
+Skeleton Data Quality Analysis Report
+====================================
+
+Total frames analyzed: 37
+Total frames skipped: 13
+
+
+Analysis Results:
+----------------
+
+Found 21 keypoints with anomalies:
+  - Thumb3 (index 3): 21 anomalies
+  - Thumb Tip (index 4): 21 anomalies
+  - Middle3 (index 11): 21 anomalies
+  - Middle Tip (index 12): 20 anomalies
+  - Ring2 (index 14): 20 anomalies
+
+Found 34 frames with anomalies:
+  - Frame 18 (index 9): 21 problematic keypoints
+  - Frame 48 (index 24): 21 problematic keypoints
+  - Frame 2 (index 1): 20 problematic keypoints
+  - Frame 6 (index 3): 20 problematic keypoints
+  - Frame 8 (index 4): 20 problematic keypoints
+
+Output Files:
+------------
+- skeleton_quality_analysis.png: Overview of keypoint jitter and movement patterns
+- skeleton_anomaly_detection.png: Detailed analysis of problematic keypoints and frames
+- problematic_data.npz: NumPy data file containing problematic keypoints and frames for further analysis

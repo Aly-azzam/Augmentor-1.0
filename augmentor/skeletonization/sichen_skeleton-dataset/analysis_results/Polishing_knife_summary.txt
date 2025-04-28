@@ -1,0 +1,9 @@
+Category: Polishing_knife
+Frames: 50
+Keypoints: 2100
+Frames with right hand: 50
+Frames with left hand: 50
+3D coordinate ranges:
+  X: (-0.09617782384157181, 0.11232897639274597)
+  Y: (-0.1464112102985382, 0.006431168410927057)
+  Z: (-0.050974830985069275, 0.08203698694705963)

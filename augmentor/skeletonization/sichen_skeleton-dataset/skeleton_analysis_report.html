@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skeleton Data Analysis Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .img-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .metric-highlight {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .conclusion {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .chart-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .chart {
+            width: 48%;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .chart {
+                width: 100%;
+            }
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Skeleton Data Analysis Report</h1>
+    
+    <section>
+        <h2>1. Executive Summary</h2>
+        <p>This report provides a comprehensive analysis of hand tracking skeleton data across various categories. The dataset contains 3D and 2D keypoints for both left and right hands in different contexts. The analysis focuses on comparing hand positions, metrics, and movement patterns across categories.</p>
+        
+        <div class="card">
+            <h3>Key Findings:</h3>
+            <ul>
+                <li>Most categories contain around 50 frames of data, with a consistent set of 21 keypoints per hand</li>
+                <li>Left hands generally display higher dispersion and hand span compared to right hands</li>
+                <li>The procelain categories (especially procelain_pull_case and procelain_pull_mud) show the highest dispersion for left hands</li>
+                <li>Marble category has significantly fewer right hand frames (only 8) compared to other categories</li>
+                <li>procelain_pull_mud has the widest X-coordinate range, suggesting more extensive horizontal hand movements</li>
+                <li>Clear clustering by category is visible in 3D trajectory and 2D projection visualizations</li>
+            </ul>
+        </div>
+    </section>
+    
+    <section>
+        <h2>2. Dataset Overview</h2>
+        <p>The dataset is organized into several categories, each representing different hand activities. The following table summarizes the basic characteristics of each category:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Frames</th>
+                    <th>Right Hand Frames</th>
+                    <th>Left Hand Frames</th>
+                    <th>Total Keypoints</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>analysis/glass</td>
+                    <td>50</td>
+                    <td>37</td>
+                    <td>50</td>
+                    <td>1827</td>
+                </tr>
+                <tr>
+                    <td>marble</td>
+                    <td>51</td>
+                    <td>8</td>
+                    <td>51</td>
+                    <td>1239</td>
+                </tr>
+                <tr>
+                    <td>polishing_fine_tuning</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>2100</td>
+                </tr>
+                <tr>
+                    <td>Polishing_knife</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>2100</td>
+                </tr>
+                <tr>
+                    <td>procelain_pull_case</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>2100</td>
+                </tr>
+                <tr>
+                    <td>procelain_pull_mud</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>49</td>
+                    <td>2079</td>
+                </tr>
+                <tr>
+                    <td>procelain_pull_mud_move</td>
+                    <td>49</td>
+                    <td>48</td>
+                    <td>47</td>
+                    <td>1995</td>
+                </tr>
+                <tr>
+                    <td>Two_Glass_heating</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>2100</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p>Notes:</p>
+        <ul>
+            <li>Each category has approximately 50 frames</li>
+            <li>Each hand has 21 keypoints in 3D space</li>
+            <li>Marble category has significantly fewer right hand frames</li>
+            <li>The "leather" category had data structure issues and couldn't be processed</li>
+        </ul>
+    </section>
+    
+    <section>
+        <h2>3. Hand Metrics Comparison</h2>
+        <p>We calculated several metrics to compare hand characteristics across categories:</p>
+        
+        <div class="img-container">
+            <img src="comparison_results/metrics_comparison.png" alt="Hand Metrics Comparison">
+            <p><em>Figure 1: Comparison of hand metrics across different categories</em></p>
+        </div>
+        
+        <h3>Key Metric Insights:</h3>
+        
+        <div class="summary-grid">
+            <div class="card">
+                <h4>Dispersion</h4>
+                <p>Measures how spread out the keypoints are around their centroid.</p>
+                <ul>
+                    <li><span class="metric-highlight">Highest left hand:</span> procelain_pull_case (0.0541)</li>
+                    <li><span class="metric-highlight">Highest right hand:</span> Polishing_knife (0.0434)</li>
+                    <li><span class="metric-highlight">Lowest left hand:</span> marble (0.0411)</li>
+                    <li><span class="metric-highlight">Lowest right hand:</span> glass/analysis (0.0389)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h4>Hand Span</h4>
+                <p>Maximum distance between any two keypoints.</p>
+                <ul>
+                    <li><span class="metric-highlight">Highest left hand:</span> procelain_pull_case (0.1734)</li>
+                    <li><span class="metric-highlight">Highest right hand:</span> Two_Glass_heating (0.1567)</li>
+                    <li><span class="metric-highlight">Lowest left hand:</span> marble (0.1283)</li>
+                    <li><span class="metric-highlight">Lowest right hand:</span> marble (0.1210)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h4>Minimum Distance</h4>
+                <p>Minimum distance between any two keypoints.</p>
+                <ul>
+                    <li><span class="metric-highlight">Highest:</span> procelain_pull_mud (right, 0.0198)</li>
+                    <li><span class="metric-highlight">Lowest:</span> Two_Glass_heating (right, 0.0129)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h4>General Patterns</h4>
+                <ul>
+                    <li>Left hands consistently show higher dispersion and hand span than right hands</li>
+                    <li>Procelain categories show the largest hand spans and dispersion values</li>
+                    <li>Marble category shows the smallest hand spans overall</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section>
+        <h2>4. Hand Position Analysis</h2>
+        
+        <div class="img-container">
+            <img src="comparison_results/hand_position_comparison.png" alt="Hand Position Comparison">
+            <p><em>Figure 2: Box plots showing distribution of hand positions by coordinate and category</em></p>
+        </div>
+        
+        <p>The box plots above show the distribution of centroid positions for both hands across all categories:</p>
+        <ul>
+            <li>X-coordinate shows significant differences between left and right hands, with right hands consistently having positive values while left hands have negative values</li>
+            <li>Y-coordinate shows more variability in the procelain categories</li>
+            <li>Z-coordinate shows the most variation across categories, with Two_Glass_heating having lower Z values compared to other categories</li>
+        </ul>
+        
+        <div class="img-container">
+            <img src="comparison_results/category_clusters_3d.png" alt="Category Clusters in 3D Space">
+            <p><em>Figure 3: 3D visualization of hand positions by category</em></p>
+        </div>
+        
+        <div class="img-container">
+            <img src="comparison_results/category_clusters_2d_projections.png" alt="Category Clusters in 2D Projections">
+            <p><em>Figure 4: 2D projections of hand positions showing clustering by category</em></p>
+        </div>
+        
+        <p>The 3D and 2D projections reveal clear clustering by category:</p>
+        <ul>
+            <li>Left and right hands form distinct clusters</li>
+            <li>Procelain categories tend to cluster together</li>
+            <li>Two_Glass_heating shows a distinct position pattern compared to other categories</li>
+            <li>Marble category shows less variability, particularly for right hand positions</li>
+        </ul>
+    </section>
+    
+    <section>
+        <h2>5. Category-Specific Analysis</h2>
+        
+        <div class="summary-grid">
+            <div class="card">
+                <h4>Glass</h4>
+                <p>Coordinate Ranges:</p>
+                <ul>
+                    <li>X: -0.103 to 0.114</li>
+                    <li>Y: -0.122 to 0.027</li>
+                    <li>Z: -0.021 to 0.114</li>
+                </ul>
+                <p>Notable: Only 37 frames with right hand visible, while all 50 frames have left hand visible.</p>
+            </div>
+            
+            <div class="card">
+                <h4>Marble</h4>
+                <p>Coordinate Ranges:</p>
+                <ul>
+                    <li>X: -0.096 to 0.104</li>
+                    <li>Y: -0.098 to 0.106</li>
+                    <li>Z: -0.051 to 0.100</li>
+                </ul>
+                <p>Notable: Only 8 frames with right hand visible, suggesting mainly left-handed activity.</p>
+            </div>
+            
+            <div class="card">
+                <h4>Polishing_knife</h4>
+                <p>Coordinate Ranges:</p>
+                <ul>
+                    <li>X: -0.096 to 0.112</li>
+                    <li>Y: -0.146 to 0.006</li>
+                    <li>Z: -0.051 to 0.082</li>
+                </ul>
+                <p>Notable: High dispersion for left hand (0.0510) and large hand span for right hand (0.156).</p>
+            </div>
+            
+            <div class="card">
+                <h4>procelain_pull_mud</h4>
+                <p>Coordinate Ranges:</p>
+                <ul>
+                    <li>X: -0.099 to <span class="metric-highlight">0.269</span></li>
+                    <li>Y: -0.132 to 0.044</li>
+                    <li>Z: -0.048 to 0.086</li>
+                </ul>
+                <p>Notable: Widest X-coordinate range of all categories, suggesting significant horizontal movement.</p>
+            </div>
+            
+            <div class="card">
+                <h4>procelain_pull_mud_move</h4>
+                <p>Coordinate Ranges:</p>
+                <ul>
+                    <li>X: -0.121 to 0.186</li>
+                    <li>Y: -0.155 to 0.039</li>
+                    <li>Z: -0.072 to <span class="metric-highlight">0.130</span></li>
+                </ul>
+                <p>Notable: Deepest Z-coordinate range, indicating significant depth movement during this activity.</p>
+            </div>
+            
+            <div class="card">
+                <h4>Two_Glass_heating</h4>
+                <p>Coordinate Ranges:</p>
+                <ul>
+                    <li>X: -0.131 to 0.098</li>
+                    <li>Y: -0.139 to 0.007</li>
+                    <li>Z: -0.055 to 0.044</li>
+                </ul>
+                <p>Notable: Narrowest Z-coordinate range, suggesting more planar movements in this activity.</p>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart">
+                <img src="analysis_results/glass_sample.png" alt="Sample Glass Category Visualization">
+                <p><em>Figure 5: Sample visualization from Glass category</em></p>
+            </div>
+            <div class="chart">
+                <img src="analysis_results/procelain_pull_mud_sample.png" alt="Sample Procelain Pull Mud Visualization">
+                <p><em>Figure 6: Sample visualization from Procelain Pull Mud category</em></p>
+            </div>
+        </div>
+    </section>
+    
+    <section>
+        <h2>6. Conclusions and Insights</h2>
+        
+        <div class="conclusion">
+            <h3>Key Findings:</h3>
+            <ol>
+                <li><strong>Category Differences:</strong> Clear distinctions exist between categories in terms of hand positions, spans, and movements. The procelain categories show the most extensive hand spans and movements, while marble and glass categories show more constrained positioning.</li>
+                
+                <li><strong>Left vs. Right Hand Usage:</strong> Significant asymmetry exists between left and right hand usage across categories. Left hands generally display higher dispersion and span, suggesting they may be performing more complex movements or manipulations.</li>
+                
+                <li><strong>Dataset Structure:</strong> Most categories follow a consistent pattern of approximately 50 frames with 21 keypoints per hand, though some categories have incomplete data for certain hands (notably marble category missing right hand data in most frames).</li>
+                
+                <li><strong>Most Distinctive Categories:</strong>
+                    <ul>
+                        <li><strong>procelain_pull_mud:</strong> Widest X-coordinate range (0.269), suggesting extensive horizontal hand movements</li>
+                        <li><strong>procelain_pull_mud_move:</strong> Deepest Z-coordinate range (0.130), indicating significant depth movement</li>
+                        <li><strong>procelain_pull_case:</strong> Highest left hand dispersion (0.0541) and hand span (0.173)</li>
+                        <li><strong>marble:</strong> Fewest right hand frames (8) and smallest hand spans</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>Recommendations for Further Analysis:</h3>
+            <ul>
+                <li>Perform temporal analysis of hand movements to understand the sequence of actions within each category</li>
+                <li>Investigate the correlation between 2D and 3D keypoints to understand projection accuracy</li>
+                <li>Analyze individual keypoint movements to identify specific finger patterns unique to each activity</li>
+                <li>Fix data structure issues with the leather category to include it in the comparative analysis</li>
+                <li>Apply machine learning classification techniques to automatically distinguish between different categories based on keypoint data</li>
+            </ul>
+        </div>
+    </section>
+    
+    <footer>
+        <p style="text-align: center; margin-top: 40px; color: #7f8c8d; font-size: 0.9em;">
+            Skeleton Data Analysis Report • Generated on <script>document.write(new Date().toLocaleDateString())</script>
+        </p>
+    </footer>
+</body>
+</html> 

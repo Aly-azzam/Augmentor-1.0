@@ -1,0 +1,9 @@
+Category: polishing_fine_tuning
+Frames: 50
+Keypoints: 2100
+Frames with right hand: 50
+Frames with left hand: 50
+3D coordinate ranges:
+  X: (-0.09621131420135498, 0.10986383259296417)
+  Y: (-0.09376497566699982, 0.009016584604978561)
+  Z: (-0.08930972963571548, 0.016190625727176666)

@@ -1,0 +1,52 @@
+ANALYSIS FOLDER COMPARISON REPORT
+================================
+
+Date: 2025-04-25 16:19:34
+
+Comparing folders:
+1. Existing: C:\Users\re234371\Desktop\caor-master\augmentor\skeletonization\sichen_skeleton-dataset\analysis
+2. New: C:\Users\re234371\Desktop\caor-master\augmentor\skeletonization\sichen_skeleton-dataset\comparison_results
+
+File Type Comparison:
+--------------------------------------------------
+Type       Count in analysis    Count in comparison_results
+--------------------------------------------------
+.npz       1                    0                   
+.txt       3                    1                   
+.json      1                    0                   
+.py        8                    0                   
+.png       5                    4                   
+.pyc       1                    0                   
+.csv       3                    1                   
+
+File Overlap:
+--------------------------------------------------
+Common files: 0
+Files only in 'analysis': 22
+Files only in 'comparison_results': 6
+
+Sample of files only in existing folder:
+  - outputs\skeleton_anomaly_detection.png
+  - skeleton_data.json
+  - outputs\skeleton_quality_analysis.png
+  - visualize_skeleton_quality.py
+  - analyze_skeleton_data.py
+  - outputs\hand_pose_analysis.txt
+  - outputs\right_hand_z_projection.csv
+  - __pycache__\analyze_skeleton_data.cpython-312.pyc
+  - outputs\skeleton_analysis.txt
+  - compare_categories.py
+  ... and 12 more
+
+Sample of files only in new folder:
+  - metrics_comparison.png
+  - metrics_comparison.csv
+  - comparison_summary.txt
+  - category_clusters_3d.png
+  - hand_position_comparison.png
+  - category_clusters_2d_projections.png
+
+Visualizations:
+--------------------------------------------------
+1. File types comparison chart saved to file_types_comparison.png
+2. File overlap comparison chart saved to file_overlap_comparison.png

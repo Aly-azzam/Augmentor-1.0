@@ -1,0 +1,149 @@
+SKELETON DATA COMPARISON SUMMARY
+===============================
+
+Number of categories analyzed: 9
+
+Category: analysis
+  Frames: 50
+  Right hand frames: 37
+  Left hand frames: 50
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0416
+    Hand span: 0.1313
+    Min distance: 0.0167
+    Max distance: 0.1313
+  right hand metrics:
+    Dispersion: 0.0389
+    Hand span: 0.1314
+    Min distance: 0.0177
+    Max distance: 0.1314
+
+Category: glass
+  Frames: 50
+  Right hand frames: 37
+  Left hand frames: 50
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0416
+    Hand span: 0.1313
+    Min distance: 0.0167
+    Max distance: 0.1313
+  right hand metrics:
+    Dispersion: 0.0389
+    Hand span: 0.1314
+    Min distance: 0.0177
+    Max distance: 0.1314
+
+Category: marble
+  Frames: 51
+  Right hand frames: 8
+  Left hand frames: 51
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0411
+    Hand span: 0.1283
+    Min distance: 0.0188
+    Max distance: 0.1283
+  right hand metrics:
+    Dispersion: 0.0441
+    Hand span: 0.1210
+    Min distance: 0.0159
+    Max distance: 0.1210
+
+Category: polishing_fine_tuning
+  Frames: 50
+  Right hand frames: 50
+  Left hand frames: 50
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0424
+    Hand span: 0.1541
+    Min distance: 0.0186
+    Max distance: 0.1541
+  right hand metrics:
+    Dispersion: 0.0413
+    Hand span: 0.1345
+    Min distance: 0.0131
+    Max distance: 0.1345
+
+Category: Polishing_knife
+  Frames: 50
+  Right hand frames: 50
+  Left hand frames: 50
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0510
+    Hand span: 0.1690
+    Min distance: 0.0171
+    Max distance: 0.1690
+  right hand metrics:
+    Dispersion: 0.0434
+    Hand span: 0.1564
+    Min distance: 0.0157
+    Max distance: 0.1564
+
+Category: procelain_pull_case
+  Frames: 50
+  Right hand frames: 50
+  Left hand frames: 50
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0541
+    Hand span: 0.1734
+    Min distance: 0.0192
+    Max distance: 0.1734
+  right hand metrics:
+    Dispersion: 0.0415
+    Hand span: 0.1366
+    Min distance: 0.0184
+    Max distance: 0.1366
+
+Category: procelain_pull_mud
+  Frames: 50
+  Right hand frames: 50
+  Left hand frames: 49
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0522
+    Hand span: 0.1716
+    Min distance: 0.0193
+    Max distance: 0.1716
+  right hand metrics:
+    Dispersion: 0.0424
+    Hand span: 0.1464
+    Min distance: 0.0198
+    Max distance: 0.1464
+
+Category: procelain_pull_mud_move
+  Frames: 49
+  Right hand frames: 48
+  Left hand frames: 47
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0510
+    Hand span: 0.1680
+    Min distance: 0.0178
+    Max distance: 0.1680
+  right hand metrics:
+    Dispersion: 0.0419
+    Hand span: 0.1449
+    Min distance: 0.0172
+    Max distance: 0.1449
+
+Category: Two_Glass_heating
+  Frames: 50
+  Right hand frames: 50
+  Left hand frames: 50
+  Total keypoints: 21
+  left hand metrics:
+    Dispersion: 0.0447
+    Hand span: 0.1474
+    Min distance: 0.0190
+    Max distance: 0.1474
+  right hand metrics:
+    Dispersion: 0.0408
+    Hand span: 0.1567
+    Min distance: 0.0129
+    Max distance: 0.1567
+

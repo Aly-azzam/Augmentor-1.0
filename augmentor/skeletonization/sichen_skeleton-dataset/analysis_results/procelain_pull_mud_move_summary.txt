@@ -1,0 +1,9 @@
+Category: procelain_pull_mud_move
+Frames: 49
+Keypoints: 1995
+Frames with right hand: 48
+Frames with left hand: 47
+3D coordinate ranges:
+  X: (-0.12073910236358643, 0.18606792390346527)
+  Y: (-0.15464738011360168, 0.038752079010009766)
+  Z: (-0.07240275293588638, 0.12974199652671814)
